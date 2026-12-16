@@ -160,3 +160,7 @@
 @media(max-width:420px){.lhl27-gallery-item h3{font-size:1.2rem}.lhl27-gallery-item div{padding:.75rem}.lhl27-hero h1{font-size:3rem}.lhl27-subhero h1{font-size:2.65rem}}
 .lhl27 [hidden]{display:none!important}
 .lhl27-extras>a>span{position:absolute;right:0;top:1.5rem;color:var(--wine);font-size:1.4rem}
+
+/* Fotografia principal aprovada: enquadramento centrado na decoração, sem alterar a imagem. */
+.lhl27-hero-photo img[src$="/capa-home.webp"]{object-position:center 40%}
+@media(min-width:801px){.lhl27-hero:not(.lhl27-subhero):has(img[src$="/capa-home.webp"]){min-height:clamp(650px,55vw,850px)}}
