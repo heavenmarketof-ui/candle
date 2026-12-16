@@ -164,3 +164,16 @@
 /* Fotografia principal aprovada: enquadramento centrado na decoração, sem alterar a imagem. */
 .lhl27-hero-photo img[src$="/capa-home.webp"]{object-position:center 40%}
 @media(min-width:801px){.lhl27-hero:not(.lhl27-subhero):has(img[src$="/capa-home.webp"]){min-height:clamp(650px,55vw,850px)}}
+
+/* Home: integração suave da fotografia com o fundo marfim, sem modificar o original. */
+.lhl27-hero:not(.lhl27-subhero){--hero-bg:#f4e9de;background:var(--hero-bg)}
+.lhl27-hero:not(.lhl27-subhero) .lhl27-hero-photo::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--hero-bg) 0%,rgba(244,233,222,.97) 3%,rgba(244,233,222,.82) 10%,rgba(244,233,222,.49) 19%,rgba(244,233,222,.17) 28%,rgba(244,233,222,0) 37%);
+}
+.lhl27-hero:not(.lhl27-subhero) .lhl27-hero-photo figcaption{z-index:2}
+@media(max-width:800px){
+  .lhl27-hero:not(.lhl27-subhero) .lhl27-hero-photo::after{
+    background:linear-gradient(180deg,var(--hero-bg) 0%,rgba(244,233,222,.88) 3%,rgba(244,233,222,.42) 9%,rgba(244,233,222,0) 18%);
+  }
+}
